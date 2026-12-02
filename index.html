@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Qatar</title>
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700&family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive-fix.css">
+
+    <!-- ============ ABOUT + CONTACT PAGE STYLES ============ -->
+    <style>
+      .hp-page { padding-bottom: 80px; }
+      .hp-page .tp-nav button[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+      .hp-main { margin: 56px 87px 0; max-width: 700px; }
+      .hp-main h1 { margin: 0; font-size: 40px; font-weight: 700; line-height: 1.2; }
+      .hp-main h2 { margin: 28px 0 0; font-size: 32px; font-weight: 700; line-height: 1.2; }
+      .hp-copy { margin-top: 27px; font-size: 20px; line-height: 1.3; }
+      .hp-copy p { margin: 0; }
+      .hp-details { margin-top: 28px; font-size: 20px; line-height: 1.3; }
+      .hp-details p { margin: 0; }
+      .hp-details a { color: var(--tp-wine); }
+      .hp-status { min-height: 24px; margin-top: 18px; color: var(--tp-wine); font-size: 16px; }
+      .hp-send {
+        margin-top: 40px; height: 88px; padding: 0 44px; border: 0; border-radius: 100px;
+        background: rgba(164,164,164,.45); color: var(--tp-dark);
+        font: 700 36px var(--font-display); cursor: pointer;
+        transition: background-color 160ms ease, transform 160ms ease;
+      }
+      .hp-send:hover { background: rgba(115,21,21,.18); transform: translateY(-2px); }
+
+      /* Create-message pop-up */
+      .hp-modal { position: fixed; z-index: 60; inset: 0; display: none; place-items: center; padding: 24px;
+        background: rgba(27,25,25,.42); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+      .hp-modal.visible { display: grid; animation: fadeIn 180ms ease both; }
+      .hp-box { position: relative; width: min(560px,100%); max-height: calc(100vh - 48px); overflow-y: auto;
+        padding: 44px 40px 36px; border-radius: 36px; background: #fff; color: var(--tp-dark);
+        box-shadow: 0 24px 80px rgba(77,8,8,.22); animation: tpDialogIn 220ms ease both; }
+      .hp-box h2 { margin: 0 0 6px; font-size: 34px; }
+      .hp-box > div > p { margin: 0 0 20px; color: #524a4a; }
+      .hp-close { position: absolute; top: 16px; right: 22px; border: 0; background: transparent; color: var(--tp-wine); font-size: 32px; cursor: pointer; }
+      .hp-field { display: block; margin-bottom: 14px; font-weight: 700; font-size: 15px; }
+      .hp-field input, .hp-field textarea { display: block; width: 100%; margin-top: 6px; padding: 12px 16px;
+        border: 1px solid rgba(115,21,21,.25); border-radius: 18px; background: #faf7f7;
+        font: 400 16px var(--font-display); color: var(--tp-dark); }
+      .hp-field textarea { min-height: 130px; resize: vertical; }
+      .hp-field input:focus, .hp-field textarea:focus { outline: 2px solid var(--tp-wine); outline-offset: 1px; }
+      .hp-submit { width: 100%; height: 56px; margin-top: 6px; border: 0; border-radius: 100px;
+        background: var(--tp-wine); color: #fff; font: 700 20px var(--font-display); cursor: pointer; }
+      .hp-submit:hover { background: #5a1010; }
+      .hp-error { min-height: 20px; margin: 8px 0 0; color: #b00020; font-size: 14px; }
+
+      @media (max-width: 900px) {
+        .hp-main { margin: 40px 32px 0; }
+        .hp-main h1 { font-size: 34px; }
+        .hp-main h2 { font-size: 26px; }
+        .hp-copy, .hp-details { font-size: 18px; }
+        .hp-send { height: 68px; font-size: 26px; padding: 0 32px; }
+        .hp-box { padding: 40px 24px 28px; border-radius: 28px; }
+      }
+    </style>
+  </head>
+  <body class="home">
+    <a class="skip" href="#explore">Skip to content</a>
+
+    <!-- ============ HOME (hero + Destination / Food / Culture / Travel) ============ -->
+    <div class="page-fade" id="home-view">
+      <div class="canvas">
+        <main>
+          <!-- Hero matches the top 1024px of the Figma frame -->
+          <section class="hero reveal" aria-label="Welcome">
+            <img class="hero-bg" src="images/Welcome page/hero-background-fa06ee.png" alt="Doha skyline at sunset, with glass towers along the bay">
+            <h1 class="welcome">WELCOME TO QATAR</h1>
+            <img class="hero-cutout" src="images/Welcome page/bg-remove-7eeec9.png" alt="Doha towers in the foreground">
+            <!-- Shared header. New pages can mount the same block with js/layout.js -->
+            <div id="site-header" class="site-header"></div>
+            <a class="discover grow" href="#explore">Discover Qatar</a>
+            <div class="tabs" role="tablist" aria-label="Qatar topics">
+              <button class="tab grow is-active" id="tab-destination" type="button" role="tab" aria-selected="true" aria-controls="explore" data-title="Explore Qatar">Destination</button>
+              <button class="tab grow" id="tab-food" type="button" role="tab" aria-selected="false" aria-controls="food" data-title="Explore Food">Food</button>
+              <button class="tab grow" id="tab-culture" type="button" role="tab" aria-selected="false" aria-controls="culture" data-title="Explore Culture">Culture</button>
+              <button class="tab grow" id="tab-travel" type="button" role="tab" aria-selected="false" aria-controls="travel" data-title="Explore Travel">Travel</button>
+            </div>
+          </section>
+
+          <!-- Destination section, the lower half of the frame -->
+          <section class="explore reveal" id="explore" role="tabpanel" aria-labelledby="tab-destination">
+            <img class="card card-back grow" src="images/Destination/explore-card-back-b512e7.png" alt="Doha skyline seen through arched windows from a waterfront terrace">
+            <img class="card card-mid grow" src="images/Destination/explore-card-mid-181292.png" alt="A woman in a pale blue abaya outside the National Museum of Qatar at dusk">
+            <img class="card card-front grow" src="images/Destination/explore-card-front-7e585c.png" alt="Traditional courtyard with clay wind towers and blue tiled arches">
+            <span class="tick tick-a" aria-hidden="true"></span>
+            <span class="tick tick-b" aria-hidden="true"></span>
+            <h2 class="explore-title" id="explore-title">Explore Qatar</h2>
+            <p class="explore-copy">
+              Discover the beauty of Qatar, from its modern skyline and stunning waterfronts to its rich heritage and traditional architecture. Explore remarkable destinations, experience local culture, and uncover places that make every visit memorable. Whether you’re planning your first trip or looking for something new, let HAYYA guide you through Qatar.</p>
+            <!-- Book Now opens the City Tours page (see JS 3 below) -->
+            <a class="book grow" href="#city-tours" data-open-tours>Book Now!</a>
+          </section>
+
+          <!-- Food section. Hidden until the Food tab is clicked -->
+          <section class="food" id="food" role="tabpanel" aria-labelledby="tab-food" hidden>
+            <h2 class="food-title">New Favorites!</h2>
+
+            <div class="food-grid">
+              <article class="food-card grow">
+                <img class="food-card__image" src="images/Food/food-majbous.jpeg" alt="Majbous, a rice and chicken dish topped with fried onions">
+                <div class="food-card__shade" aria-hidden="true"></div>
+                <div class="food-card__content">
+                  <h3>Majbous</h3>
+                  <p>Majbous is often considered the national dish of Qatar, and a must-try when visiting this country.</p>
+                  <a class="food-card__order" href="https://www.toptravelsights.com/traditional-qatari-food/" target="_blank" rel="noopener noreferrer">Order</a>
+                </div>
+              </article>
+
+              <article class="food-card grow">
+                <img class="food-card__image" src="images/Food/food-madrouba.webp" alt="Madrouba, a spiced rice pudding with shredded chicken">
+                <div class="food-card__shade" aria-hidden="true"></div>
+                <div class="food-card__content">
+                  <h3>Madrouba</h3>
+                  <p>Madrouba is a traditional Qatari dish that consists of rice pudding with shredded chicken and lots of spices.</p>
+                  <a class="food-card__order" href="https://theodehlicious.com/chicken-madrouba-recipe/" target="_blank" rel="noopener noreferrer">Order</a>
+                </div>
+              </article>
+
+              <article class="food-card grow">
+                <img class="food-card__image" src="images/Food/food-harees.jpeg" alt="Harees, a creamy wheat porridge served with flatbread">
+                <div class="food-card__shade" aria-hidden="true"></div>
+                <div class="food-card__content">
+                  <h3>Harees</h3>
+                  <p>Harees is a porridge-like Qatari dish. The wheat is ground and mixed with water, salt and ghee.</p>
+                  <a class="food-card__order" href="https://www.internationalcuisine.com/qatari-harees/" target="_blank" rel="noopener noreferrer">Order</a>
+                </div>
+              </article>
+
+              <article class="food-card grow">
+                <img class="food-card__image" src="images/Food/food-kebab.jpeg" alt="Grilled chicken kebab skewers">
+                <div class="food-card__shade" aria-hidden="true"></div>
+                <div class="food-card__content">
+                  <h3>Kebab</h3>
+                  <p>Kebab is grilled meat on a skewer. It’s made of marinated chicken and tastes absolutely delicious.</p>
+                  <a class="food-card__order" href="https://www.toptravelsights.com/traditional-qatari-food/" target="_blank" rel="noopener noreferrer">Order</a>
+                </div>
+              </article>
+
+              <article class="food-card grow">
+                <img class="food-card__image" src="images/Food/food-luqaimat.jpeg" alt="Luqaimat, golden deep-fried dough balls">
+                <div class="food-card__shade" aria-hidden="true"></div>
+                <div class="food-card__content">
+                  <h3>Luqaimat</h3>
+                  <p>Luqaimat are deep-fried dough balls. The dough is often seasoned with spices like saffron and cardamom.</p>
+                  <!-- Replace the # with your link -->
+                  <a class="food-card__order" href="#" target="_blank" rel="noopener noreferrer">Order</a>
+                </div>
+              </article>
+
+              <article class="food-card grow">
+                <img class="food-card__image" src="images/Food/food-karak.jpeg" alt="A glass of Karak, a creamy spiced tea">
+                <div class="food-card__shade" aria-hidden="true"></div>
+                <div class="food-card__content">
+                  <h3>Karak</h3>
+                  <p>Karak is a strong, spiced tea made with black tea, milk, sugar and cardamom, enhanced with aromatic spices like cinnamon or saffron.</p>
+                  <!-- Replace the # with your link -->
+                  <a class="food-card__order" href="#" target="_blank" rel="noopener noreferrer">Order</a>
+                </div>
+              </article>
+
+              <article class="food-card grow">
+                <img class="food-card__image" src="images/Food/food-kebab.jpeg" alt="Shawarma wrap with meat, cucumber and tomato">
+                <div class="food-card__shade" aria-hidden="true"></div>
+                <div class="food-card__content">
+                  <h3>Shawarma</h3>
+                  <p>Shawarma is a delicious Middle Eastern meat treat made with either lamb, turkey, chicken, beef.</p>
+                  <!-- Replace the # with your link -->
+                  <a class="food-card__order" href="#" target="_blank" rel="noopener noreferrer">Order</a>
+                </div>
+              </article>
+
+              <article class="food-card grow">
+                <img class="food-card__image" src="images/Food/food-maamoul.jpeg" alt="Ma’amoul, small baked pastries filled with dates">
+                <div class="food-card__shade" aria-hidden="true"></div>
+                <div class="food-card__content">
+                  <h3>Ma’amoul</h3>
+                  <p>Ma’amoul is a baked pastry made from a short dough of semolina, shaped into small domes and filled with dates, walnuts, or pistachios.</p>
+                  <!-- Replace the # with your link -->
+                  <a class="food-card__order" href="#" target="_blank" rel="noopener noreferrer">Order</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ CULTURE SECTION (hidden until the Culture tab is clicked) ============ -->
+          <section class="culture" id="culture" role="tabpanel" aria-labelledby="tab-culture" hidden>
+            <div class="culture-content">
+
+              <!-- Left column: flag, heading, text -->
+              <article class="culture-intro">
+                <img class="culture-intro__flag" src="images/Culture/culture-flag.jpeg" alt="Flag of Qatar">
+                <h2 class="culture-intro__title">Learn about Qatar!</h2>
+                <p>
+                  A venerated art form across the Arab world, this graceful form of writing gained popularity in part because of the rise of Islam. When transcribing the Holy Quran, scholars endeavoured to adorn the text without using figurative art.
+                </p>
+              </article>
+
+              <!-- Right column: 3 cards. Click a card to open it. -->
+              <div class="culture-cards">
+
+                <!-- Card 1: Majlis (open at the start) -->
+                <button class="culture-card is-open" type="button" aria-expanded="true">
+                  <img class="culture-card__image culture-card__image--majlis" src="images/Culture/culture-maijlis.jpeg" alt="Guests sitting together in a traditional majlis">
+                  <span class="culture-card__shade" aria-hidden="true"></span>
+                  <span class="culture-card__badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+                  </span>
+                  <span class="culture-card__label" aria-hidden="true">Majlis</span>
+                  <span class="culture-card__copy">
+                    <strong aria-hidden="true">Majlis</strong>
+                    <span class="culture-card__description">The majlis is a special sitting room for receiving guests, similar to a parlour or salon in Western Europe</span>
+                  </span>
+                  <span class="sr-only">Majlis.</span>
+                </button>
+
+                <!-- Card 2: Bukhoor -->
+                <button class="culture-card" type="button" aria-expanded="false">
+                  <img class="culture-card__image culture-card__image--bukhoor" src="images/Culture/culture-bukhoor.webp" alt="Incense smoke rising from a bukhoor burner">
+                  <span class="culture-card__shade" aria-hidden="true"></span>
+                  <span class="culture-card__badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+                  </span>
+                  <span class="culture-card__label" aria-hidden="true">Bukhoor</span>
+                  <span class="culture-card__copy">
+                    <strong aria-hidden="true">Bukhoor</strong>
+                    <span class="culture-card__description">Bukhoor is a traditional incense made from wood chips or powder infused with fragrant oils like oud, rose, sandalwood or musk.</span>
+                  </span>
+                  <span class="sr-only">Bukhoor.</span>
+                </button>
+
+                <!-- Card 3: Gypsum Carving -->
+                <button class="culture-card" type="button" aria-expanded="false">
+                  <img class="culture-card__image culture-card__image--carving" src="images/Culture/culture-gypsum-carving.jpeg" alt="A craftsperson working beside a carved doorway">
+                  <span class="culture-card__shade" aria-hidden="true"></span>
+                  <span class="culture-card__badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+                  </span>
+                  <span class="culture-card__label" aria-hidden="true">Gypsum Carving</span>
+                  <span class="culture-card__copy">
+                    <strong aria-hidden="true">Gypsum Carving</strong>
+                    <span class="culture-card__description">A venerated art form across the Arab world, this graceful form of writing gained popularity in part because of the rise of Islam.</span>
+                  </span>
+                  <span class="sr-only">Gypsum Carving.</span>
+                </button>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ TRAVEL SECTION (hidden until the Travel tab is clicked) ============ -->
+          <section class="travel" id="travel" role="tabpanel" aria-labelledby="tab-travel" hidden>
+            <h2 class="travel-title">Popular Transit Trips</h2>
+
+            <div class="travel-list">
+
+              <article class="travel-card">
+                <img class="travel-card__image travel-card__image--night" src="images/Travel/travel-night.webp" alt="">
+                <div class="travel-card__content">
+                  <h3>DISCOVER DOHA AT NIGHT</h3>
+                  <p>Experience how Doha’s beauty truly shines after dark with a city tour like no other!</p>
+                </div>
+                <div class="travel-card__price">QAR 115</div>
+                <a class="travel-card__button" href="https://www.discoverqatar.qa/transit-exclusive-discover-doha-at-night/?utm_source=qr&amp;utm_medium=website&amp;utm_campaign=transit-tours&amp;utm_content=transit-tour-landing-page-pod" target="_blank" rel="noopener noreferrer">Check it out!</a>
+              </article>
+
+              <article class="travel-card">
+                <img class="travel-card__image travel-card__image--city" src="images/Travel/travel-discover-doha.webp" alt="">
+                <div class="travel-card__content">
+                  <h3>CITY TOUR OF DOHA</h3>
+                  <p>Discover the unique heritage of Downtown Doha</p>
+                </div>
+                <div class="travel-card__price">QAR 115</div>
+                <a class="travel-card__button" href="https://www.discoverqatar.qa/transit-exclusive-discover-doha/?utm_source=qr&amp;utm_medium=website&amp;utm_campaign=transit-tours&amp;utm_content=transit-tour-landing-page-pod" target="_blank" rel="noopener noreferrer">Check it out!</a>
+              </article>
+
+              <article class="travel-card">
+                <img class="travel-card__image travel-card__image--desert" src="images/Travel/travel-desert.webp" alt="">
+                <div class="travel-card__content">
+                  <h3>DISCOVER THE DESERT AND INLAND SEA</h3>
+                  <p>Discover the remarkable desert landscape where sand dunes spill into the azure waters of the Inland Sea</p>
+                </div>
+                <div class="travel-card__price">QAR 867</div>
+                <a class="travel-card__button" href="https://www.discoverqatar.qa/transit-exclusive-discover-the-desert-and-inland-sea-private-tour/?utm_source=qr&amp;utm_medium=website&amp;utm_campaign=transit-tours&amp;utm_content=transit-tour-landing-page-pod" target="_blank" rel="noopener noreferrer">Check it out!</a>
+              </article>
+
+              <article class="travel-card">
+                <img class="travel-card__image travel-card__image--private" src="images/Travel/travel-eat.webp" alt="">
+                <div class="travel-card__content">
+                  <h3>DISCOVER DOHA YOUR WAY</h3>
+                  <p>With your private vehicle and chauffeur, you can choose where you would like to spend your time during transit in Doha</p>
+                </div>
+                <div class="travel-card__price">QAR 700</div>
+                <a class="travel-card__button" href="https://www.discoverqatar.qa/transit-exclusive-discover-doha-your-way/?utm_source=qr&amp;utm_medium=website&amp;utm_campaign=transit-tours&amp;utm_content=transit-tour-landing-page-pod" target="_blank" rel="noopener noreferrer">Check it out!</a>
+              </article>
+
+              <article class="travel-card">
+                <img class="travel-card__image travel-card__image--hotel" src="images/Travel/travel-airport.webp" alt="">
+                <div class="travel-card__content">
+                  <h3>DISCOVER RELAXATION AT THE AIRPORT</h3>
+                  <p>Amidst the whirlwind of travel, Hamad International Airport's Oryx Hotel offers an oasis of calm in transit.</p>
+                </div>
+                <div class="travel-card__price">QAR 305</div>
+                <a class="travel-card__button" href="https://www.qatarairways.com/en-ph/offers/transit-tours.html" target="_blank" rel="noopener noreferrer">Check it out!</a>
+              </article>
+            </div>
+          </section>
+        </main>
+        <footer id="site-footer" class="site-footer"></footer>
+      </div>
+    </div>
+
+    <!-- ============ CITY TOURS PAGE (opened by the Book Now! button) ============ -->
+    <div class="tp-page" id="city-tours" hidden>
+      <header class="tp-header">
+        <form class="tp-search" id="tp-search-form" role="search">
+          <button class="tp-icon-btn" id="tp-menu-button" type="button" aria-label="Focus tour search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-2h18v2H3Zm0-5v-2h18v2H3Zm0-5V6h18v2H3Z" /></svg>
+          </button>
+
+          <input id="tp-search-input" type="search" aria-label="Search city tours" placeholder="Search" autocomplete="off" />
+
+          <button class="tp-icon-btn" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m19.6 21-6.3-6.3c-.5.4-1.075.717-1.725.95A6.1 6.1 0 0 1 9.5 16a6.27 6.27 0 0 1-4.613-1.888A6.27 6.27 0 0 1 3 9.5a6.27 6.27 0 0 1 1.887-4.613A6.27 6.27 0 0 1 9.5 3a6.27 6.27 0 0 1 4.612 1.887A6.27 6.27 0 0 1 16 9.5c0 .733-.117 1.425-.35 2.075a6.15 6.15 0 0 1-.95 1.725l6.3 6.3-1.4 1.4ZM9.5 14c1.25 0 2.313-.438 3.188-1.313S14 10.75 14 9.5s-.438-2.313-1.312-3.188A4.34 4.34 0 0 0 9.5 5c-1.25 0-2.313.438-3.188 1.312A4.34 4.34 0 0 0 5 9.5c0 1.25.438 2.313 1.312 3.187A4.34 4.34 0 0 0 9.5 14Z" />
+            </svg>
+          </button>
+        </form>
+
+        <nav class="tp-nav" aria-label="City tours navigation">
+          <button type="button" data-go="#home">Home</button>
+          <button type="button" data-go="#about">About</button>
+          <button type="button" data-go="#contact">Contact Us</button>
+        </nav>
+
+        <button class="tp-avatar" type="button" data-go="#contact" aria-label="Open contact page">
+          <svg viewBox="0 0 82 82" aria-hidden="true">
+            <circle cx="41" cy="41" r="41" fill="rgba(243,237,247,0.16)" />
+            <path d="M53.3 32.8c0 6.793-5.507 12.3-12.3 12.3s-12.3-5.507-12.3-12.3S34.207 20.5 41 20.5s12.3 5.507 12.3 12.3Zm-4.1 0a8.2 8.2 0 1 1-16.4 0 8.2 8.2 0 0 1 16.4 0Z" fill="currentColor" fill-rule="evenodd" />
+            <path d="M41 51.25c-13.273 0-24.581 7.848-28.889 18.844a41.4 41.4 0 0 0 3.311 2.952C18.63 62.951 28.693 55.35 41 55.35s22.37 7.601 25.578 17.696a41.4 41.4 0 0 0 3.311-2.952C65.581 59.098 54.273 51.25 41 51.25Z" fill="currentColor" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="tp-titlebar">
+        <h1 class="tp-title">City Tours</h1>
+        <a class="tp-back" href="#explore">&larr; Back to Qatar</a>
+      </div>
+
+      <section class="tp-carousel-wrap" aria-label="City tour packages">
+        <button class="tp-control tp-control--prev" id="tp-prev" type="button" aria-label="Show previous tours">&lsaquo;</button>
+
+        <div class="tp-carousel" id="tp-carousel">
+          <div class="tp-rail">
+            <article class="tp-card" data-search="inland sea tour 4x4 desert safari all activities P1,457">
+              <img class="tp-card__image" src="images/tours/tours-sand.avif" alt="Sand dunes beside the inland sea at sunset" />
+              <div class="tp-card__overlay" aria-hidden="true"></div>
+              <div class="tp-price">P1,457</div>
+              <div class="tp-card__desc"><h2>INLAND SEA TOUR 4X4 DESERT SAFARI / ALL ACTIVITIES</h2></div>
+              <a class="tp-card__btn" href="https://gyg.me/9ghMtnIb" target="_blank" rel="noopener noreferrer">View Details</a>
+            </article>
+
+            <article class="tp-card" data-search="guided city tour airport hotel pickup P1,484">
+              <img class="tp-card__image" src="images/tours/tours-lusail.webp" alt="Modern illuminated city towers" />
+              <div class="tp-card__overlay" aria-hidden="true"></div>
+              <div class="tp-price">P1,484</div>
+              <div class="tp-card__desc"><h2>GUIDED CITY TOUR W/ AIRPORT &amp; HOTEL PICKUP</h2></div>
+              <a class="tp-card__btn" href="https://gyg.me/Ck9Z5OLE" target="_blank" rel="noopener noreferrer">View Details</a>
+            </article>
+
+            <article class="tp-card tp-card--compact" data-search="city tour main attractions including transfers P1,192">
+              <img class="tp-card__image" src="images/tours/tours-museum.avif" alt="Modern cultural building beneath a blue sky" />
+              <div class="tp-card__overlay" aria-hidden="true"></div>
+              <div class="tp-price">P1,192</div>
+              <div class="tp-card__desc"><h2>CITY TOUR TO ALL MAIN ATTRACTIONS INCLUDING TRANSFERS</h2></div>
+              <a class="tp-card__btn" href="https://gyg.me/iNzLzOFC" target="_blank" rel="noopener noreferrer">View Details</a>
+            </article>
+
+            <article class="tp-card tp-card--compact" data-search="quad buggy dune bashing camel riding sandboarding P1,457">
+              <img class="tp-card__image" src="images/tours/tours-sandunes.avif" alt="Golden desert dunes" />
+              <div class="tp-card__overlay" aria-hidden="true"></div>
+              <div class="tp-price">P1,457</div>
+              <div class="tp-card__desc"><h2>QUAD/BUGGY DUNE BASHING, CAMEL RIDING, SANDBOARDING</h2></div>
+              <a class="tp-card__btn" href="https://gyg.me/PCWB6ROR" target="_blank" rel="noopener noreferrer">View Details</a>
+            </article>
+
+            <article class="tp-card tp-card--compact" data-search="sunset serenade skyline show cruise buffet dinner P1,259">
+              <img class="tp-card__image" src="images/tours/tours-corniche.avif" alt="Sunset over the water" />
+              <div class="tp-card__overlay" aria-hidden="true"></div>
+              <div class="tp-price">P1,259</div>
+              <div class="tp-card__desc"><h2>SUNSET SERENADE SKYLINE SHOW CRUISE WITH BUFFET DINNER</h2></div>
+              <a class="tp-card__btn" href="https://gyg.me/pUHoaalS" target="_blank" rel="noopener noreferrer">View Details</a>
+            </article>
+
+            <div class="tp-empty" id="tp-empty" role="status">No city tours match your search.</div>
+          </div>
+        </div>
+
+        <button class="tp-control tp-control--next" id="tp-next" type="button" aria-label="Show more tours">&rsaquo;</button>
+      </section>
+    </div>
+
+    <!-- ============ ABOUT PAGE ============ -->
+    <div class="tp-page hp-page" id="about" hidden>
+      <header class="tp-header">
+        <form class="tp-search" data-hp-search role="search">
+          <button class="tp-icon-btn" type="button" data-hp-focus aria-label="Focus search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-2h18v2H3Zm0-5v-2h18v2H3Zm0-5V6h18v2H3Z" /></svg>
+          </button>
+          <input type="search" placeholder="Search" aria-label="Search HAYYA" autocomplete="off" />
+          <button class="tp-icon-btn" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19.6 21-6.3-6.3c-.5.4-1.075.717-1.725.95A6.1 6.1 0 0 1 9.5 16a6.27 6.27 0 0 1-4.613-1.888A6.27 6.27 0 0 1 3 9.5a6.27 6.27 0 0 1 1.887-4.613A6.27 6.27 0 0 1 9.5 3a6.27 6.27 0 0 1 4.612 1.887A6.27 6.27 0 0 1 16 9.5c0 .733-.117 1.425-.35 2.075a6.15 6.15 0 0 1-.95 1.725l6.3 6.3-1.4 1.4ZM9.5 14c1.25 0 2.313-.438 3.188-1.313S14 10.75 14 9.5s-.438-2.313-1.312-3.188A4.34 4.34 0 0 0 9.5 5c-1.25 0-2.313.438-3.188 1.312A4.34 4.34 0 0 0 5 9.5c0 1.25.438 2.313 1.312 3.187A4.34 4.34 0 0 0 9.5 14Z"/></svg>
+          </button>
+        </form>
+        <nav class="tp-nav" aria-label="Page navigation">
+          <button type="button" data-go="#home">Home</button>
+          <button type="button" data-go="#about" aria-current="page">About</button>
+          <button type="button" data-go="#contact">Contact Us</button>
+        </nav>
+        <button class="tp-avatar" type="button" data-go="#contact" aria-label="Open contact page">
+          <svg viewBox="0 0 82 82" aria-hidden="true"><circle cx="41" cy="41" r="41" fill="rgba(243,237,247,0.16)"/><path d="M53.3 32.8c0 6.793-5.507 12.3-12.3 12.3s-12.3-5.507-12.3-12.3S34.207 20.5 41 20.5s12.3 5.507 12.3 12.3Zm-4.1 0a8.2 8.2 0 1 1-16.4 0 8.2 8.2 0 0 1 16.4 0Z" fill="currentColor" fill-rule="evenodd"/><path d="M41 51.25c-13.273 0-24.581 7.848-28.889 18.844a41.4 41.4 0 0 0 3.311 2.952C18.63 62.951 28.693 55.35 41 55.35s22.37 7.601 25.578 17.696a41.4 41.4 0 0 0 3.311-2.952C65.581 59.098 54.273 51.25 41 51.25Z" fill="currentColor"/></svg>
+        </button>
+      </header>
+
+      <main class="hp-main">
+        <h1>About</h1>
+        <h2>Discover Qatar, beyond the expected.</h2>
+        <div class="hp-copy">
+          <p>HAYYA is your guide to exploring Qatar, from its iconic landmarks to the local places and cultural experiences that make it unique.</p>
+          <p>Whether you’re visiting for the first time or discovering somewhere new close to home, HAYYA helps you find destinations, taste local flavors, and experience Qatar at your own pace.</p>
+          <p>Explore the familiar. Find something unexpected. Make your own way through Qatar.</p>
+        </div>
+        <p class="hp-status" data-hp-status aria-live="polite"></p>
+      </main>
+    </div>
+
+    <!-- ============ CONTACT PAGE ============ -->
+    <div class="tp-page hp-page" id="contact" hidden>
+      <header class="tp-header">
+        <form class="tp-search" data-hp-search role="search">
+          <button class="tp-icon-btn" type="button" data-hp-focus aria-label="Focus search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-2h18v2H3Zm0-5v-2h18v2H3Zm0-5V6h18v2H3Z" /></svg>
+          </button>
+          <input type="search" placeholder="Search" aria-label="Search HAYYA" autocomplete="off" />
+          <button class="tp-icon-btn" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19.6 21-6.3-6.3c-.5.4-1.075.717-1.725.95A6.1 6.1 0 0 1 9.5 16a6.27 6.27 0 0 1-4.613-1.888A6.27 6.27 0 0 1 3 9.5a6.27 6.27 0 0 1 1.887-4.613A6.27 6.27 0 0 1 9.5 3a6.27 6.27 0 0 1 4.612 1.887A6.27 6.27 0 0 1 16 9.5c0 .733-.117 1.425-.35 2.075a6.15 6.15 0 0 1-.95 1.725l6.3 6.3-1.4 1.4ZM9.5 14c1.25 0 2.313-.438 3.188-1.313S14 10.75 14 9.5s-.438-2.313-1.312-3.188A4.34 4.34 0 0 0 9.5 5c-1.25 0-2.313.438-3.188 1.312A4.34 4.34 0 0 0 5 9.5c0 1.25.438 2.313 1.312 3.187A4.34 4.34 0 0 0 9.5 14Z"/></svg>
+          </button>
+        </form>
+        <nav class="tp-nav" aria-label="Page navigation">
+          <button type="button" data-go="#home">Home</button>
+          <button type="button" data-go="#about">About</button>
+          <button type="button" data-go="#contact" aria-current="page">Contact Us</button>
+        </nav>
+        <button class="tp-avatar" type="button" data-go="#contact" aria-label="Open contact page">
+          <svg viewBox="0 0 82 82" aria-hidden="true"><circle cx="41" cy="41" r="41" fill="rgba(243,237,247,0.16)"/><path d="M53.3 32.8c0 6.793-5.507 12.3-12.3 12.3s-12.3-5.507-12.3-12.3S34.207 20.5 41 20.5s12.3 5.507 12.3 12.3Zm-4.1 0a8.2 8.2 0 1 1-16.4 0 8.2 8.2 0 0 1 16.4 0Z" fill="currentColor" fill-rule="evenodd"/><path d="M41 51.25c-13.273 0-24.581 7.848-28.889 18.844a41.4 41.4 0 0 0 3.311 2.952C18.63 62.951 28.693 55.35 41 55.35s22.37 7.601 25.578 17.696a41.4 41.4 0 0 0 3.311-2.952C65.581 59.098 54.273 51.25 41 51.25Z" fill="currentColor"/></svg>
+        </button>
+      </header>
+
+      <main class="hp-main">
+        <h1>Contact Us!</h1>
+        <h2>Let’s help you discover more.</h2>
+        <div class="hp-copy"><p>Have a question, a suggestion, or a place you think we should feature? We’d love to hear from you.</p></div>
+        <div class="hp-details">
+          <p><strong>Email:</strong> <a href="mailto:hello@hayya-qatar.example">hello@hayya-qatar.example</a></p>
+          <p><strong>Phone:</strong> +974 0001001101</p>
+          <p><strong>Location:</strong> Doha, Qatar</p>
+        </div>
+        <button class="hp-send" id="hp-open" type="button">Send Request</button>
+        <p class="hp-status" data-hp-status aria-live="polite"></p>
+      </main>
+    </div>
+
+    <!-- ============ CREATE-MESSAGE POP-UP (Contact page) ============ -->
+    <div class="hp-modal" id="hp-modal">
+      <section class="hp-box" role="dialog" aria-modal="true" aria-labelledby="hp-modal-title">
+        <button class="hp-close" id="hp-close" type="button" aria-label="Close">&times;</button>
+        <div id="hp-formwrap">
+          <h2 id="hp-modal-title">Create a message</h2>
+          <p>Tell us what’s on your mind and our team will read it.</p>
+          <form id="hp-form" novalidate>
+            <label class="hp-field">Full Name<input name="name" type="text" autocomplete="name" required></label>
+            <label class="hp-field">Email Address<input name="email" type="email" autocomplete="email" required></label>
+            <label class="hp-field">Subject<input name="subject" type="text" required></label>
+            <label class="hp-field">Your Message<textarea name="message" required></textarea></label>
+            <p class="hp-error" id="hp-error" role="alert"></p>
+            <button class="hp-submit" type="submit">Send Request</button>
+          </form>
+        </div>
+        <div id="hp-done" hidden>
+          <h2>Request sent!</h2>
+          <p>Thank you for reaching out. We’ll get back to you soon.</p>
+          <button class="hp-submit" id="hp-dismiss" type="button">Done</button>
+        </div>
+      </section>
+    </div>
+
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+
+<!-- ============ JS 1: switches between Destination, Food, Culture and Travel ============ -->
+<script>
+(function () {
+var canvas = document.querySelector(".canvas");
+var tabs = document.querySelectorAll(".tab");
+var panels = {
+  "tab-destination": document.getElementById("explore"),
+  "tab-food": document.getElementById("food"),
+  "tab-culture": document.getElementById("culture"),
+  "tab-travel": document.getElementById("travel")
+};
+var fallback = panels["tab-destination"];
+if (!canvas || !tabs.length || !fallback) return;
+
+function show(tab) {
+  var target = panels[tab.id] || fallback;
+
+  Object.keys(panels).forEach(function (key) {
+    if (panels[key]) panels[key].hidden = panels[key] !== target;
+  });
+
+  /* Food and Travel are taller, so the page gets taller too */
+  canvas.classList.toggle("is-food", target === panels["tab-food"]);
+  canvas.classList.toggle("is-travel", target === panels["tab-travel"]);
+
+  tabs.forEach(function (t) {
+    var on = t === tab;
+    t.classList.toggle("is-active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+
+  target.classList.remove("is-showing");
+  void target.offsetWidth; /* restarts the fade-in */
+  target.classList.add("is-showing");
+}
+
+tabs.forEach(function (t) {
+  t.addEventListener("click", function () { show(t); });
+});
+})();
+</script>
+
+<!-- ============ JS 2: Culture cards open when clicked ============ -->
+<script>
+(function () {
+var cards = document.querySelectorAll(".culture-card");
+
+cards.forEach(function (card) {
+  card.addEventListener("click", function () {
+    cards.forEach(function (c) {
+      var open = c === card;
+      c.classList.toggle("is-open", open);
+      c.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+});
+})();
+</script>
+
+<!-- ============ JS 3: page routing (Home, City Tours, About, Contact) + City Tours search/carousel ============ -->
+<script>
+(function () {
+var homeView = document.getElementById("home-view");
+var toursView = document.getElementById("city-tours");
+var aboutView = document.getElementById("about");
+var contactView = document.getElementById("contact");
+if (!homeView || !toursView) return;
+
+/* Same account icon used on the other pages */
+var AVATAR_SVG =
+  '<svg viewBox="0 0 82 82" aria-hidden="true">' +
+    '<path d="M53.3 32.8c0 6.793-5.507 12.3-12.3 12.3s-12.3-5.507-12.3-12.3S34.207 20.5 41 20.5s12.3 5.507 12.3 12.3Zm-4.1 0a8.2 8.2 0 1 1-16.4 0 8.2 8.2 0 0 1 16.4 0Z" fill="currentColor" fill-rule="evenodd" />' +
+    '<path d="M41 51.25c-13.273 0-24.581 7.848-28.889 18.844a41.4 41.4 0 0 0 3.311 2.952C18.63 62.951 28.693 55.35 41 55.35s22.37 7.601 25.578 17.696a41.4 41.4 0 0 0 3.311-2.952C65.581 59.098 54.273 51.25 41 51.25Z" fill="currentColor" />' +
+  '</svg>';
+
+/* Puts the icon into the home header avatar. Safe to run many times. */
+function fixHomeAvatar() {
+  var header = document.getElementById("site-header");
+  if (!header) return;
+
+  var av = header.querySelector(".avatar");
+  if (!av) {
+    var broken = header.querySelector('img[alt="Profile"]');
+    if (broken) av = broken.closest("a, button, div") || broken;
+  }
+  if (!av) return;
+
+  /* If the avatar itself is an <img>, swap it for a button */
+  if (av.tagName === "IMG") {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "avatar";
+    av.parentNode.replaceChild(btn, av);
+    av = btn;
+  }
+
+  /* Only rewrite when the icon is missing or a broken <img> is still there */
+  if (!av.querySelector("svg") || av.querySelector("img")) {
+    av.innerHTML = AVATAR_SVG;
+  }
+
+  av.classList.add("avatar");
+  av.setAttribute("data-go", "#contact");
+  av.setAttribute("aria-label", "Open contact page");
+  av.style.cursor = "pointer";
+}
+
+function syncHomeHeader() {
+  var homeHeader = document.getElementById("site-header");
+  if (!homeHeader) return;
+
+  var homeMenu = homeHeader.querySelector(".nav-menu");
+  if (homeMenu) {
+    var firstItem = homeMenu.querySelector("a, button");
+    var linkTag = firstItem && firstItem.tagName.toLowerCase() === "a" ? "a" : "button";
+    var navDefs = [
+      { label: "Home", dest: "#home" },
+      { label: "About", dest: "#about" },
+      { label: "Contact Us", dest: "#contact" }
+    ];
+    homeMenu.innerHTML = "";
+    navDefs.forEach(function (item) {
+      var el = document.createElement(linkTag);
+      if (linkTag === "a") el.href = item.dest;
+      else el.type = "button";
+      el.setAttribute("data-go", item.dest);
+      el.textContent = item.label;
+      homeMenu.appendChild(el);
+    });
+  }
+
+  fixHomeAvatar();
+}
+
+syncHomeHeader();
+window.addEventListener("DOMContentLoaded", syncHomeHeader);
+window.addEventListener("load", syncHomeHeader);
+
+/* If js/layout.js builds or rebuilds the header later, re-apply the icon */
+(function watchHeader() {
+  var header = document.getElementById("site-header");
+  if (!header || !window.MutationObserver) return;
+  new MutationObserver(fixHomeAvatar).observe(header, { childList: true, subtree: true });
+})();
+
+/* Every page except Home is a hash route, so the browser Back button works */
+var pages = {
+  "#city-tours": toursView,
+  "#about": aboutView,
+  "#contact": contactView
+};
+
+function goHome() {
+  if (location.hash && location.hash !== "#home") {
+    history.pushState("", document.title, location.pathname + location.search);
+  }
+  route();
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  var hash = location.hash === "#home" ? "" : location.hash;
+  var page = pages[hash] || null;
+  homeView.hidden = !!page;
+  Object.keys(pages).forEach(function (k) { pages[k].hidden = pages[k] !== page; });
+  document.querySelector(".skip").hidden = !!page;
+
+  if (page) {
+    page.classList.remove("is-showing");
+    void page.offsetWidth;
+    page.classList.add("is-showing");
+    window.scrollTo(0, 0);
+  } else {
+    var target = hash.length > 1 ? document.querySelector(hash) : null;
+    if (target) target.scrollIntoView();
+  }
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("popstate", route);
+route();
+
+/* Any Home / About / Contact Us link goes to the right view (including the shared header from js/layout.js) */
+document.addEventListener("click", function (e) {
+  var go = e.target.closest("[data-go]");
+  var hdr = e.target.closest("#site-header a, #site-header button");
+  var dest = null;
+  if (go) dest = go.getAttribute("data-go");
+  else if (hdr) {
+    var t = hdr.textContent.trim().toLowerCase();
+    if (t === "home") dest = "#home";
+    else if (t === "about") dest = "#about";
+    else if (t === "contact us" || t === "contact") dest = "#contact";
+  }
+  if (!dest) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (dest === "#home") {
+    goHome();
+    return;
+  }
+  if (location.hash === dest) route(); else location.hash = dest;
+}, true);
+
+/* ----- City Tours search + carousel ----- */
+var form = document.getElementById("tp-search-form");
+var input = document.getElementById("tp-search-input");
+var menuBtn = document.getElementById("tp-menu-button");
+var carousel = document.getElementById("tp-carousel");
+var tourCards = Array.prototype.slice.call(document.querySelectorAll(".tp-card"));
+var empty = document.getElementById("tp-empty");
+
+function filterTours() {
+  var q = input.value.trim().toLowerCase();
+  var visible = 0;
+  tourCards.forEach(function (card) {
+    var match = card.dataset.search.toLowerCase().indexOf(q) !== -1;
+    card.hidden = !match;
+    if (match) visible++;
+  });
+  empty.classList.toggle("visible", visible === 0);
+  carousel.scrollTo({ left: 0, behavior: "smooth" });
+}
+
+function scrollCarousel(dir) {
+  var first = tourCards.filter(function (c) { return !c.hidden; })[0];
+  var w = first ? first.getBoundingClientRect().width : 396;
+  carousel.scrollBy({ left: dir * (w + 46), behavior: "smooth" });
+}
+
+form.addEventListener("submit", function (e) { e.preventDefault(); filterTours(); });
+input.addEventListener("input", filterTours);
+menuBtn.addEventListener("click", function () { input.focus(); });
+document.getElementById("tp-prev").addEventListener("click", function () { scrollCarousel(-1); });
+document.getElementById("tp-next").addEventListener("click", function () { scrollCarousel(1); });
+
+/* ----- About / Contact header search ----- */
+[aboutView, contactView].forEach(function (p) {
+  var sf = p.querySelector("[data-hp-search]");
+  var si = sf.querySelector("input");
+  var st = p.querySelector("[data-hp-status]");
+  sf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = si.value.trim();
+    st.textContent = q ? "Searching HAYYA for “" + q + "”…" : "Enter a place, experience, or landmark to search.";
+  });
+  p.querySelector("[data-hp-focus]").addEventListener("click", function () { si.focus(); });
+});
+})();
+</script>
+
+<!-- ============ JS 4: Contact "Send Request" pop-up. Requests are saved for inbox.html ============ -->
+<script>
+(function () {
+var KEY = "hayyaRequests";
+var modal = document.getElementById("hp-modal");
+var form = document.getElementById("hp-form");
+var err = document.getElementById("hp-error");
+var formWrap = document.getElementById("hp-formwrap");
+var done = document.getElementById("hp-done");
+if (!modal || !form) return;
+
+function openModal() {
+  form.reset();
+  err.textContent = "";
+  formWrap.hidden = false;
+  done.hidden = true;
+  modal.classList.add("visible");
+  document.body.style.overflow = "hidden";
+  setTimeout(function () { form.elements.name.focus(); }, 0);
+}
+
+function closeModal() {
+  modal.classList.remove("visible");
+  document.body.style.overflow = "";
+}
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = form.elements;
+  var data = {
+    id: Date.now(),
+    name: f.name.value.trim(),
+    email: f.email.value.trim(),
+    subject: f.subject.value.trim(),
+    message: f.message.value.trim(),
+    date: new Date().toISOString(),
+    read: false
+  };
+  if (!data.name || !data.email || !data.subject || !data.message) { err.textContent = "Please fill in every field."; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { err.textContent = "Please enter a valid email address."; return; }
+  try {
+    var list = JSON.parse(localStorage.getItem(KEY) || "[]");
+    list.unshift(data);
+    localStorage.setItem(KEY, JSON.stringify(list));
+  } catch (x) {
+    err.textContent = "Sorry, we couldn’t save your request. Please try again.";
+    return;
+  }
+  formWrap.hidden = true;
+  done.hidden = false;
+});
+
+document.getElementById("hp-open").addEventListener("click", openModal);
+document.getElementById("hp-close").addEventListener("click", closeModal);
+document.getElementById("hp-dismiss").addEventListener("click", closeModal);
+modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && modal.classList.contains("visible")) closeModal();
+});
+window.addEventListener("hashchange", closeModal);
+})();
+</script>
+</body>
+</html>
